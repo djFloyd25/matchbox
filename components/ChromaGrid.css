@@ -1,0 +1,263 @@
+.chroma-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 320px);
+  grid-auto-rows: auto;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+
+
+  --x: 50%;
+  --y: 50%;
+  --r: 220px;
+}
+
+
+@media (max-width: 1124px) {
+  .chroma-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 320px));
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .chroma-grid {
+    grid-template-columns: 320px;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+}
+
+
+.chroma-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  height: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #333;
+  transition: border-color 0.3s ease;
+  background: #272725;
+
+
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --spotlight-color: rgba(255, 255, 255, 0.3);
+}
+
+
+.chroma-card:hover {
+  border-color: var(--card-border);
+}
+
+
+.chroma-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 2;
+}
+
+
+.chroma-card:hover::before {
+  opacity: 0;
+}
+
+
+.chroma-img-wrapper {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 10px;
+  box-sizing: border-box;
+  background: transparent;
+  transition: background 0.3s ease;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+
+.chroma-img-wrapper img:not(.chroma-img-slide) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+
+.chroma-img-slide {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: calc(100% - 20px) !important;
+  height: calc(100% - 20px) !important;
+  max-width: calc(100% - 20px);
+  max-height: calc(100% - 20px);
+  transition: opacity 0.5s ease-in-out;
+  object-fit: cover;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+
+.chroma-img-slide:nth-child(1) {
+  opacity: 1;
+  z-index: 2;
+}
+
+
+.chroma-img-slide:nth-child(2) {
+  opacity: 0;
+  z-index: 1;
+}
+
+
+.chroma-card:hover .chroma-img-slide:nth-child(1) {
+  opacity: 0;
+}
+
+
+.chroma-card:hover .chroma-img-slide:nth-child(2) {
+  opacity: 1;
+}
+
+
+.chroma-info {
+  position: relative;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 0.25rem;
+  column-gap: 0.75rem;
+}
+
+
+.chroma-info::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.4) 60%, transparent);
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 0 0 20px 20px;
+}
+
+
+.chroma-info .role,
+.chroma-info .handle {
+  color: #aaa;
+}
+
+
+.chroma-cart-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+}
+
+
+.chroma-card:hover .chroma-cart-overlay {
+  opacity: 1;
+}
+
+
+.chroma-cart-overlay.added {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+
+.chroma-cart-button {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+}
+
+
+.chroma-cart-button:hover {
+  transform: scale(1.1);
+  background: #16a34a;
+  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.6);
+}
+
+
+.chroma-cart-button:active {
+  transform: scale(0.95);
+}
+
+
+.chroma-cart-overlay.added .chroma-cart-button {
+  animation: checkmarkPop 0.4s ease-out;
+}
+
+
+@keyframes checkmarkPop {
+  0% {
+    transform: scale(0.8) rotate(-45deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.15) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+
+.chroma-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  display: none;
+}
+
+
+.chroma-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  display: none;
+}
+
+
